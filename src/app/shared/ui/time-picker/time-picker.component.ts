@@ -26,7 +26,7 @@ export class TimePickerComponent {
       timeZone: this.timeZone(),
       hour: '2-digit',
       minute: '2-digit',
-      hour12: false, // 24h формат
+      hour12: false,
     }).format(new Date());
   });
 

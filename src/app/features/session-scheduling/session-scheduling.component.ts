@@ -21,7 +21,6 @@ export class SessionSchedulingComponent {
       .getSessionPage('test-id')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(({ data }) => {
-        console.log(data);
         this.sessionSchedulingStore.sessionPage.set(data.getSessionPage);
       });
 
@@ -29,7 +28,6 @@ export class SessionSchedulingComponent {
       .getAvailableDateTimes('test-user')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(({ data }) => {
-        console.log(data);
         this.sessionSchedulingStore.availableDateTimes.set(data.getAvailableDateTimes);
       });
   }
