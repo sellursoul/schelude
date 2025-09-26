@@ -1,0 +1,26 @@
+<section class="session-scheduled">
+  <div class="session-scheduled__result">
+    <div class="session-scheduled__success-icon">
+      <img src="assets/icons/check-circle.svg" />
+    </div>
+
+    <h1 class="session-scheduled__title">Booking Successful</h1>
+  </div>
+
+  <div class="session-scheduled__profile">
+    <img
+      [src]="sessionInformation()?.host?.photo"
+      alt="profile"
+      class="session-scheduled__avatar"
+    />
+    <p class="session-scheduled__name">
+      {{ sessionInformation()?.host?.firstName }} {{ sessionInformation()?.host?.lastName }}
+    </p>
+    <p class="session-scheduled__role">{{ sessionInformation()?.host?.profession }}</p>
+  </div>
+
+  <hr class="session-scheduled__divider" />
+
+  <p class="session-scheduled__subtitle">Take your growth to the next level</p>
+  <a [href]="ctaLink" class="session-scheduled__cta">{{ ctaText }}</a>
+</section>

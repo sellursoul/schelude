@@ -1,0 +1,41 @@
+<section class="session-scheduling-body-sidebar">
+  <div class="session-scheduling-body-sidebar__person">
+    <img
+      class="session-scheduling-body-sidebar__person__img"
+      [src]="sessionInformation()?.host?.photo"
+      alt="photo"
+    />
+    <div class="session-scheduling-body-sidebar__person__info">
+      <p class="session-scheduling-body-sidebar__person__name">
+        {{ sessionInformation()?.host?.firstName }} {{ sessionInformation()?.host?.lastName }}
+      </p>
+      <p class="session-scheduling-body-sidebar__person__job">
+        {{ sessionInformation()?.host?.profession }}
+      </p>
+    </div>
+  </div>
+  <div class="session-scheduling-body-sidebar__session">
+    <p class="session-scheduling-body-sidebar__session__type">1-1 session</p>
+    <p class="session-scheduling-body-sidebar__session__description">
+      {{ sessionInformation()?.service?.title }}
+    </p>
+  </div>
+  <div class="session-scheduling-body-sidebar__lesson">
+    <div class="session-scheduling-body-sidebar__lesson__item">
+      <img
+        class="session-scheduling-body-sidebar__lesson__icon"
+        src="assets/icons/time.svg"
+        alt="time-icon"
+      />
+      {{ sessionInformation()?.duration }} min
+    </div>
+    <div class="session-scheduling-body-sidebar__lesson__item">
+      <img
+        class="session-scheduling-body-sidebar__lesson__icon"
+        src="assets/icons/meet.svg"
+        alt="meet-icon"
+      />
+      Google meets
+    </div>
+  </div>
+</section>

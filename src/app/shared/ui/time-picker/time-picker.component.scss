@@ -1,0 +1,70 @@
+.time-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__date {
+    position: relative;
+    display: flex;
+    padding: 12px 24px;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+    border-radius: 4px;
+    background: #efefef;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 125%;
+
+    &--clear {
+      position: absolute;
+      left: 24px;
+      cursor: pointer;
+    }
+  }
+
+  &__timezone {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 125%;
+  }
+
+  &__title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 125%;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__slot {
+    width: 100%;
+    display: flex;
+    padding: 8px 12px;
+    justify-content: center;
+    align-items: center;
+    align-self: stretch;
+    border-radius: 4px;
+    border: 1px solid #dee0e8;
+    background: #fff;
+    color: #220936;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: #380e4d;
+    }
+
+    &--selected {
+      background: #380e4d;
+      color: #fff;
+      border-color: #380e4d;
+    }
+  }
+}

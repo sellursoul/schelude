@@ -1,0 +1,31 @@
+.session-scheduling {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &__title {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 135%;
+    }
+
+    &__action {
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 6px;
+      background-color: #380e4d;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 125%;
+    }
+
+    &__img {
+      width: 46.5px;
+      height: 20px;
+    }
+  }
+}

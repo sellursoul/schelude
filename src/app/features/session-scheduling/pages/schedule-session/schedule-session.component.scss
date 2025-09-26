@@ -1,0 +1,69 @@
+.session-scheduling {
+  &__body {
+    height: calc(640px - 105px);
+    display: grid;
+    grid-template-columns: 280px 1fr 280px;
+
+    &__sidebar,
+    &__main,
+    &__extra,
+    &__confirm {
+      height: 100%;
+      padding: 20px;
+    }
+
+    &__main {
+      border-left: 1px solid #f2f2f2;
+      border-right: 1px solid #f2f2f2;
+    }
+
+    &__extra {
+      overflow-y: auto;
+      background-color: #fbfbfb;
+
+      &--active {
+        background-color: #ffffff;
+      }
+    }
+
+    &__confirm {
+      border-left: 1px solid #f2f2f2;
+      padding: 40px;
+    }
+
+    &--confirm {
+      grid-template-columns: 280px 1fr;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .session-scheduling__body {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+
+    &__sidebar,
+    &__main,
+    &__extra,
+    &__confirm {
+      border: none;
+      padding: 16px;
+      height: auto;
+    }
+
+    &__main {
+      order: 1;
+    }
+
+    &__extra {
+      order: 2;
+      margin-top: 12px;
+    }
+
+    &__confirm {
+      order: 3;
+      margin-top: 12px;
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<section class="session-scheduling-body-main">
+  <div class="session-scheduling-body-main__top">
+    <p class="session-scheduling-body-main__top--title">Select date:</p>
+    <p class="session-scheduling-body-main__top--description">
+      Select a date to see the available time slots on that day
+    </p>
+  </div>
+  <div class="session-scheduling-body-main__picker">
+    <date-picker
+      [availableDates]="availableDates()"
+      [modelDate]="modelDate()"
+      (modelDateChange)="selectDate.emit($event)"
+    />
+  </div>
+  <div class="session-scheduling-body-main__bottom">
+    <p class="session-scheduling-body-main__bottom--title">Time Zone</p>
+    <p class="session-scheduling-body-main__bottom--description">{{ timeZone() }}</p>
+  </div>
+</section>

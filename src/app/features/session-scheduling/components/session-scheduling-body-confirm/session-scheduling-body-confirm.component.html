@@ -1,0 +1,48 @@
+<section class="session-scheduling-body-confirm">
+  <h3 class="session-scheduling-body-confirm__title">Confirm booking</h3>
+  <div class="session-scheduling-body-confirm__information">
+    <div class="session-scheduling-body-confirm__date">
+      <p class="session-scheduling-body-confirm__date--bold">
+        {{ selectedTime() | date : 'EEEE, d MMMM y' }}
+      </p>
+      <p class="session-scheduling-body-confirm__date--bold">{{ timeRange() }}</p>
+      <p class="session-scheduling-body-confirm__date--timezone">{{ timeZone() }}</p>
+    </div>
+    <div class="session-scheduling-body-confirm__personal-info">
+      <p class="session-scheduling-body-confirm__personal-info__name">
+        {{ sessionInformation()?.user?.firstName }}
+        {{
+          isMobile()
+            ? (sessionInformation()?.user?.lastName | slice : 0 : 1) + '.'
+            : sessionInformation()?.user?.lastName
+        }}
+      </p>
+      <p class="session-scheduling-body-confirm__personal-info__email">
+        {{ sessionInformation()?.user?.email | maskEmail : !!isMobile() }}
+      </p>
+    </div>
+  </div>
+  <p class="session-scheduling-body-confirm__placeholder">
+    {{
+      isMobile()
+        ? 'The call link will be sent to you by email 5 minutes before the start.'
+        : 'We will send you a confirmation email with the session details and meeting link.'
+    }}
+  </p>
+  <div class="session-scheduling-body-confirm__actions">
+    <button class="session-scheduling-body-confirm__actions--back" (click)="back.emit()">
+      Back
+    </button>
+    <button class="session-scheduling-body-confirm__actions--confirm" (click)="confirm.emit()">
+      Confirm
+    </button>
+  </div>
+
+  @if(isMobile()) {
+  <div class="session-scheduling-body-confirm__notice">
+    <p class="session-scheduling-body-confirm__placeholder">
+      If this is not your data or you are not working with this coach, please close the page
+    </p>
+  </div>
+  }
+</section>

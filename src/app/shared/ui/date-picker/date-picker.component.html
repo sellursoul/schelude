@@ -1,0 +1,37 @@
+<div class="date-picker">
+  <div class="date-picker__nav">
+    <button class="date-picker__nav-btn" (click)="prevMonth()">
+      <img src="assets/icons/left-arrow.svg" />
+    </button>
+    <span class="date-picker__nav-label">{{ monthLabel }}</span>
+    <button class="date-picker__nav-btn" (click)="nextMonth()">
+      <img src="assets/icons/right-arrow.svg" />
+    </button>
+  </div>
+
+  <div class="date-picker__weekdays">
+    @for ( day of ['S', 'M', 'T', 'W', 'T', 'F', 'S']; track $index ) {
+    <div class="date-picker__weekday">{{ day }}</div>
+    }
+  </div>
+
+  <div class="date-picker__grid">
+    @for ( week of weeks; track week ) {
+    <div class="date-picker__row">
+      @for(day of week; track $index) {
+      <div
+        class="date-picker__cell"
+        [class.date-picker__cell--empty]="!day"
+        [class.date-picker__cell--disabled]="!isAvailable(day)"
+        [class.date-picker__cell--selected]="
+          modelDate() && day?.toDateString() === modelDate()?.toDateString() && isAvailable(day)
+        "
+        (click)="selectDay(day)"
+      >
+        {{ day?.getDate() }}
+      </div>
+      }
+    </div>
+    }
+  </div>
+</div>

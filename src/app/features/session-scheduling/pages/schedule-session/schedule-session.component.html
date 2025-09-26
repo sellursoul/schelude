@@ -1,0 +1,48 @@
+<div class="session-scheduling__body" [class.session-scheduling__body--confirm]="!!selectedTime()">
+  @if(!selectedTime()){
+
+  <aside [hidden]="isMobile() && selectedDate()" class="session-scheduling__body__sidebar">
+    <session-scheduling-body-sidebar [sessionInformation]="sessionInformation()" />
+  </aside>
+
+  <main [hidden]="isMobile() && selectedDate()" class="session-scheduling__body__main">
+    <session-scheduling-body-main
+      [modelDate]="selectedDate()"
+      [timeZone]="timeZone()"
+      [availableDates]="availableDates()"
+      (selectDate)="setSelectedDate($event)"
+    />
+  </main>
+
+  <aside
+    [hidden]="isMobile() && !selectedDate()"
+    class="session-scheduling__body__extra"
+    [class.session-scheduling__body__extra--active]="!!selectedDate()"
+  >
+    @if(!!selectedDate()){
+    <time-picker
+      [date]="selectedDate()"
+      [times]="availableSlots()"
+      [timeZone]="sessionInformation()?.user?.timeZone!"
+      [selectedTime]="selectedTime()"
+      (timeSelected)="setSelectedTime($event)"
+    />
+    }
+  </aside>
+  } @if(selectedTime()) {
+  <aside [hidden]="isMobile()" class="session-scheduling__body__sidebar">
+    <session-scheduling-body-sidebar [sessionInformation]="sessionInformation()" />
+  </aside>
+
+  <main class="session-scheduling__body__confirm">
+    <session-scheduling-body-confirm
+      [sessionInformation]="sessionInformation()"
+      [timeZone]="timeZone()"
+      [isMobile]="isMobile()"
+      [selectedTime]="selectedTime()"
+      (back)="backToBooking()"
+      (confirm)="confirmBooking()"
+    />
+  </main>
+  }
+</div>

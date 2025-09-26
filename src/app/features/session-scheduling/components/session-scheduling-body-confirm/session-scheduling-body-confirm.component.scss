@@ -1,0 +1,116 @@
+.session-scheduling-body-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: stretch;
+
+  &__title {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 125%;
+  }
+
+  &__information {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: flex-start;
+    align-self: stretch;
+  }
+
+  &__date {
+    &--bold {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 150%;
+    }
+
+    &--timezone {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 150%;
+    }
+  }
+
+  &__personal-info {
+    &__name,
+    &__email {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 150%;
+    }
+
+    &__email {
+      font-weight: 400;
+    }
+  }
+
+  &__placeholder {
+    font-size: 12px;
+    line-height: 125%;
+    color: #505050;
+  }
+
+  &__actions {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+
+    &--back,
+    &--confirm {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 48px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    &--back {
+      padding: 10px 24px;
+      border: 1px solid #e0e0e0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #220936;
+      background: #fff;
+
+      &:hover {
+        filter: brightness(0.9);
+      }
+    }
+
+    &--confirm {
+      padding: 12px 32px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      background: #000;
+      border: none;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+  }
+
+  &__notice {
+    margin-top: 20px;
+    padding-top: 12px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+  }
+}
+
+@media (max-width: 768px) {
+  .session-scheduling-body-confirm {
+    &__information {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+}

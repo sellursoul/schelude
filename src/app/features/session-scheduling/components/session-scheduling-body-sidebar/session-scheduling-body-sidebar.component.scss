@@ -1,0 +1,71 @@
+.session-scheduling-body-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    &__img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    &__info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &__name {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    &__job {
+      font-size: 14px;
+      font-weight: 400;
+    }
+  }
+
+  &__session {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &__type {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 125%;
+    }
+
+    &__description {
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 135%;
+    }
+  }
+
+  &__lesson {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    &__item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    &__icon {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
